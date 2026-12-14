@@ -22,10 +22,13 @@ describe('Cases.vue', () => {
     });
   }
 
-  it('renders the title "Casos"', async () => {
+  it('shows the all-time total, this month and this month extras', async () => {
     const wrapper = await mountCases();
-    expect(wrapper.text()).toContain('Casos');
-    expect(wrapper.text()).not.toContain('Casos Extras');
+    expect(wrapper.findAll('h2').map((h) => h.text())).toEqual([
+      'Total',
+      'Este mes',
+      'Extras del mes',
+    ]);
   });
 
   it('adds an extra case when the Extra box is checked, and keeps it checked', async () => {
@@ -148,14 +151,21 @@ describe('Cases.vue', () => {
     expect(wrapper.text()).toContain('No hay casos disponibles.');
   });
 
-  it('shows one counter for normal cases and one for extras', async () => {
+  it('counts every case in Total, this month in Este mes and its extras apart', async () => {
     const wrapper = await mountCases();
     const caseStore = useCaseStore();
-    caseStore.create('A');
-    caseStore.create('B', true);
+    caseStore.create('Normal');
+    caseStore.create('Extra', true);
+    caseStore.create('Antiguo', true);
+    caseStore.update(caseStore.list.find((item) => item.name === 'Antiguo')!.id, {
+      date: '15-05-25',
+    });
     await flushPromises();
-    const titles = wrapper.findAll('h2').map((h) => h.text());
-    expect(titles).toEqual(expect.arrayContaining(['Casos', 'Extras']));
-    expect(wrapper.findAll('.rounded-full.border-4')).toHaveLength(2);
+
+    const counts = wrapper
+      .findAllComponents({ name: 'Total' })
+      .map((total) => (total.props('items') as unknown[]).length);
+    expect(counts).toEqual([3, 2, 1]);
+    expect(wrapper.findAll('.rounded-full.border-4')).toHaveLength(3);
   });
 });

@@ -69,4 +69,30 @@ describe('Total.vue', () => {
     });
     expect(wrapper.find('h2').text()).toBe('Mis Casos');
   });
+
+  it('paints the circle with its tone', () => {
+    const indigo = mount(Total, { props: { title: 'Total', items: [], tone: 'indigo' } });
+    expect(indigo.get('.rounded-full').classes()).toContain('border-indigo-500');
+    const plain = mount(Total, { props: { title: 'Este mes', items: [] } });
+    expect(plain.get('.rounded-full').classes()).toContain('border-blue-500');
+  });
+
+  it('grows the circle and keeps the number inside as the count gets longer', async () => {
+    // One mount and plain zeros: only the length matters, and big object lists are slow to watch.
+    const wrapper = mount(Total, { props: { title: 'Total', items: [0] } });
+    const sizeFor = async (count: number) => {
+      await wrapper.setProps({ items: new Array<number>(count).fill(0) });
+      return {
+        circle: wrapper.get('.rounded-full').classes(),
+        number: wrapper.get('.rounded-full span').classes(),
+      };
+    };
+
+    expect((await sizeFor(5)).circle).toContain('size-20');
+    expect((await sizeFor(1000)).circle).toContain('size-24');
+    const fiveDigits = await sizeFor(50000);
+    expect(fiveDigits.circle).toContain('size-28');
+    expect(fiveDigits.number).toContain('text-2xl');
+    expect((await sizeFor(150000)).circle).toContain('size-32');
+  });
 });

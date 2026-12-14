@@ -2,7 +2,8 @@
   /**
    * @file Cases.vue
    * @namespace src.modules.cases.views
-   * @description Cases page: normal and extra totals, add form with the "Extra" check, table
+   * @description Cases page: all-time total, this month's cases and this month's extras, add
+   *   form with the "Extra" check, table
    *
    * @component
    * @example
@@ -15,18 +16,25 @@
   import Total from '@/shared/components/Total.vue';
   import Table from '@/shared/components/BaseTable.vue';
   import { splitCases } from '@/shared/utils/case.utils';
+  import { filterByScope, monthKey } from '@/logic/export.logic';
 
   const caseStore = useCaseStore();
-  const cases = computed(() => splitCases(caseStore.list));
+  // The page is mounted again on every visit, so the month is read fresh each time.
+  const currentMonth = monthKey(new Date());
+  /** Every case of this month, normal and extra; the extras also get a counter of their own. */
+  const monthCases = computed(() => filterByScope(caseStore.list, currentMonth));
+  const monthExtras = computed(() => splitCases(monthCases.value).extra);
   /** Stays on after adding, so several extras in a row need a single click. */
   const isExtra = ref(false);
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div class="flex justify-center gap-10">
-      <Total title="Casos" :items="cases.normal" />
-      <Total title="Extras" :items="cases.extra" tone="pink" />
+    <!-- items-end: circles grow with the count; the titles stay on one line. -->
+    <div class="flex flex-wrap items-end justify-center gap-x-10 gap-y-4">
+      <Total title="Total" :items="caseStore.list" tone="indigo" />
+      <Total title="Este mes" :items="monthCases" />
+      <Total title="Extras del mes" :items="monthExtras" tone="pink" />
     </div>
 
     <AddItemForm label="Nombre del caso" @add="(name) => caseStore.create(name, isExtra)">

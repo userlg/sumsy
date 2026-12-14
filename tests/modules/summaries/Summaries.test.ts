@@ -22,9 +22,9 @@ describe('Summaries.vue', () => {
     });
   }
 
-  it('renders the title "Resúmenes"', async () => {
+  it('shows an all-time counter and one for this month', async () => {
     const wrapper = await mountSummaries();
-    expect(wrapper.text()).toContain('Resúmenes');
+    expect(wrapper.findAll('h2').map((h) => h.text())).toEqual(['Total', 'Este mes']);
   });
 
   it('renders the input and Agregar button', async () => {
@@ -132,5 +132,20 @@ describe('Summaries.vue', () => {
   it('shows "No hay resúmenes disponibles." when list is empty', async () => {
     const wrapper = await mountSummaries();
     expect(wrapper.text()).toContain('No hay resúmenes disponibles.');
+  });
+
+  it('counts every summary in Total and only this month in Este mes', async () => {
+    const wrapper = await mountSummaries();
+    const summaryStore = useSummaryStore();
+    summaryStore.create('Este mes');
+    summaryStore.create('Antiguo');
+    summaryStore.update(summaryStore.list.find((item) => item.name === 'Antiguo')!.id, {
+      date: '15-05-25',
+    });
+    await flushPromises();
+
+    const [total, month] = wrapper.findAllComponents({ name: 'Total' });
+    expect((total.props('items') as unknown[]).length).toBe(2);
+    expect((month.props('items') as unknown[]).length).toBe(1);
   });
 });

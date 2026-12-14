@@ -8,17 +8,40 @@
    * @example
    * <Total title="Resúmenes" :items="summaryStore.list" />
    * <Total title="Extras" :items="extraCases" tone="pink" />
+   * <Total title="Total" :items="caseStore.list" tone="indigo" />
    */
 
-  import { reactive, watch } from 'vue';
+  import { computed, reactive, watch } from 'vue';
   import gsap from 'gsap';
 
   const props = defineProps<{
     title: string;
     /** The list to count; any change to it (add, delete, ASC/DESC) replays the animation. */
     items: unknown[];
-    tone?: 'blue' | 'pink';
+    /** blue: this month (default); indigo: all-time total; pink: extra cases. */
+    tone?: 'blue' | 'indigo' | 'pink';
   }>();
+
+  /**
+   * Circle and number grow with the digits of the final count, so 5 and 50000 both fit
+   * (the animation's passing values never change the size).
+   */
+  const SIZES = [
+    { maxDigits: 3, circle: 'size-20', number: 'text-3xl' },
+    { maxDigits: 4, circle: 'size-24', number: 'text-3xl' },
+    { maxDigits: 5, circle: 'size-28', number: 'text-2xl' },
+    { maxDigits: Infinity, circle: 'size-32', number: 'text-2xl' },
+  ] as const;
+  const size = computed(() => {
+    const digits = String(props.items.length).length;
+    return SIZES.find((step) => digits <= step.maxDigits)!;
+  });
+
+  const TONES = {
+    blue: 'border-blue-500 dark:border-blue-400 shadow-blue-500/10',
+    indigo: 'border-indigo-500 dark:border-indigo-400 shadow-indigo-500/10',
+    pink: 'border-pink-500 dark:border-pink-400 shadow-pink-500/10',
+  } as const;
 
   const tweened = reactive({ number: 0 });
 
@@ -50,13 +73,12 @@
     <!-- Circle-->
     <div
       :class="[
-        'relative flex items-center justify-center w-20 h-20 rounded-full border-4 bg-white dark:bg-slate-800 shadow-md transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-lg',
-        tone === 'pink'
-          ? 'border-pink-500 dark:border-pink-400 shadow-pink-500/10'
-          : 'border-blue-500 dark:border-blue-400 shadow-blue-500/10',
+        'relative flex shrink-0 items-center justify-center rounded-full border-4 bg-white dark:bg-slate-800 shadow-md transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-lg',
+        size.circle,
+        TONES[tone ?? 'blue'],
       ]"
     >
-      <span class="text-3xl font-bold tabular-nums text-slate-800 dark:text-slate-100">
+      <span :class="['font-bold tabular-nums text-slate-800 dark:text-slate-100', size.number]">
         {{ tweened.number.toFixed(0) }}
       </span>
     </div>
