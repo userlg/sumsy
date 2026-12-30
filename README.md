@@ -1,8 +1,9 @@
 # Sumsy: desktop tracker for daily work cases and summaries
 
+[![CI](https://img.shields.io/github/actions/workflow/status/userlg/sumsy/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/userlg/sumsy/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/userlg/sumsy?style=for-the-badge)](https://github.com/userlg/sumsy/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-x64-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/userlg/sumsy/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 ![Vue 3](https://img.shields.io/badge/Vue-3.5-brightgreen?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2.0-ffc131?style=for-the-badge&logo=tauri&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-purple?style=for-the-badge&logo=vite&logoColor=white)
@@ -20,17 +21,19 @@ Get the installer from the [latest release](https://github.com/userlg/sumsy/rele
 - `Sumsy_x.y.z_x64-setup.exe`: Windows installer
 - `Sumsy_x.y.z_x64_en-US.msi`: MSI package
 
+The installers are not code-signed, so Windows SmartScreen may warn you the first time.
+
 ## 📸 Screenshots
 
 ![Sumsy statistics in dark mode: a GitHub-style activity heatmap of the last year with streaks, and the all-time share of summaries, cases and extras](./screenshots/statistics-dark.png)
 
 <table>
   <tr>
-    <td><img src="./screenshots/cases-light.png" alt="Cases list in light mode with counters for cases and extras, search, filter and ASC/DESC order" /></td>
-    <td><img src="./screenshots/summaries-dark.png" alt="Summaries list in dark mode with the add form, search and order controls" /></td>
+    <td><img src="./screenshots/cases-light.png" alt="Cases list in light mode with all-time, monthly and monthly-extras counters, search, filter and ASC/DESC order" /></td>
+    <td><img src="./screenshots/summaries-dark.png" alt="Summaries list in dark mode with all-time and monthly counters, the add form, search and order controls" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Cases, with extra cases marked by a star</sub></td>
+    <td align="center"><sub>Cases, with all-time, monthly and extra counters</sub></td>
     <td align="center"><sub>Summaries, in dark mode</sub></td>
   </tr>
   <tr>
@@ -45,11 +48,11 @@ Get the installer from the [latest release](https://github.com/userlg/sumsy/rele
 
 ## ✨ Features
 
-- **Blazing Fast**: Powered by Tauri's Rust backend for minimal resource usage.
 - **Modern UI**: Polished interface with glassmorphism, dark mode, a subtle dot-grid background and smooth transitions.
 - **Minimalist Architecture**: Clean, centered layouts with a dedicated sidebar for all actions, maintaining visual simplicity.
 - **Data Management**: Add, edit, search and delete cases and summaries. Lists are ordered by date (ascending or descending), so an item added or edited with an earlier date moves into place.
-- **Extra Cases**: Check "Extra" when adding a case, or toggle the star on any row. Separate counters for normal and extra cases, and a filter for all, normal or extra.
+- **Extra Cases**: Check "Extra" when adding a case, or toggle the star on any row. A filter shows all, normal or extra cases.
+- **Counters**: Cases and Summaries show the all-time total next to this month's; Cases also counts this month's extras. The circles adapt to larger counts.
 - **Statistics**:
   - **Activity calendar**: a GitHub-style heatmap of the last year whose cells get deeper with more items per day, with streaks, filters (summaries, cases, extras) and keyboard navigation.
   - **All-time share**: a doughnut chart with the percentage of summaries, cases and extra cases.
@@ -58,7 +61,7 @@ Get the installer from the [latest release](https://github.com/userlg/sumsy/rele
 - **Safe Import**: Imported JSON files are merged by id, malformed items are skipped, and the result counts summaries, cases and extras.
 - **Accessible**: Keyboard tooltips on icon buttons, native modal dialogs (`<dialog>`: focus kept inside, Escape to close, focus returned to where it was), and a single screen-reader announcement when the list order changes.
 - **Motion with care**: Directional view transitions, scroll reveal and a "back to top" button, all respecting `prefers-reduced-motion`.
-- **Desktop Native**: Works offline with native operating system integration.
+- **Offline and private**: No account, no server and no network requests; fonts ship with the app. The app can only write the file you pick in the save dialog.
 
 ### Development tools
 
@@ -81,7 +84,7 @@ In development mode (`yarn tauri dev`), the sidebar shows a **Dev** section that
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
+- [Node.js](https://nodejs.org/) (20.19+ or 22.12+)
 - [Rust](https://www.rust-lang.org/tools/install) (for Tauri development)
 - [Yarn](https://yarnpkg.com/) (the project uses `yarn.lock`)
 
@@ -142,7 +145,10 @@ Run the test suite with Vitest:
 ```bash
 yarn test           # Run unit tests
 yarn coverage       # Generate coverage report
+yarn lint           # ESLint and Prettier rules
 ```
+
+Every push and pull request runs the type check, linter, tests and a Windows build on GitHub Actions.
 
 ## 🤝 Contributing
 
@@ -150,7 +156,7 @@ Contributions are welcome! Please check [CONTRIBUTING.md](CONTRIBUTING.md) for g
 
 ## 📜 License
 
-This project is licensed under the [MIT License](LICENSE.md).
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 

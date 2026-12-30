@@ -4,12 +4,13 @@
 
 @import url('transitions.css');
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+/* Inter ships with the app: no network request, works offline */
+@import '@fontsource-variable/inter/opsz.css';
 
 @import 'tailwindcss';
 
 @theme {
-  --font-inter: 'Inter', sans-serif;
+  --font-inter: 'Inter Variable', sans-serif;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

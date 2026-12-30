@@ -34,7 +34,6 @@ Thumbs.db
 # Tauri
 /src-tauri/target/
 src-tauri/.cargo/
-src-tauri/Cargo.lock
 
 #Skills
 .agent/
