@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumsy: free offline work case tracker for Windows</title>
+<meta name="description" content="Sumsy is a free, open-source Windows app to log your daily work cases and summaries, count them by month, and export JSON or TXT reports. Offline, no account.">
+<link rel="canonical" href="https://userlg.github.io/sumsy/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sumsy: free offline work case tracker for Windows">
+<meta property="og:description" content="Log your daily cases and summaries, count them by month and export reports. Free, open source, offline.">
+<meta property="og:url" content="https://userlg.github.io/sumsy/">
+<meta property="og:image" content="https://userlg.github.io/sumsy/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sumsy statistics page with an activity heatmap of the last year">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sumsy",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Free, open-source, offline desktop app to log daily work cases and summaries, count them by month and export reports.",
+  "url": "https://userlg.github.io/sumsy/",
+  "image": "https://userlg.github.io/sumsy/assets/og.png",
+  "downloadUrl": "https://github.com/userlg/sumsy/releases/latest",
+  "license": "https://github.com/userlg/sumsy/blob/main/LICENSE",
+  "inLanguage": "es",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  @font-face { font-family: Inter; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+  :root { color-scheme: light dark; --bg:#f8fafc; --dot:rgb(59 130 246 / .14); --text:#0f172a; --muted:#475569; --line:#cbd5e1;
+          --blue:#1d4ed8; --month:#2b7fff; --all:#615fff; --extra:#f6339a; --panel:#fff }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#020617; --dot:rgb(59 130 246 / .12); --text:#e2e8f0; --muted:#a3b1c6; --line:#334155;
+            --blue:#8ec5ff; --month:#51a2ff; --all:#7c86ff; --extra:#fb64b6; --panel:#0f172a }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--text); font:17px/1.6 Inter, system-ui, sans-serif;
+         background:radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0 / 22px 22px var(--bg) }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px }
+  a { color:var(--blue); text-underline-offset:3px }
+  a:focus-visible { outline:3px solid var(--month); outline-offset:3px; border-radius:6px }
+  .top { display:flex; align-items:center; justify-content:space-between; padding-block:22px }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.15rem }
+  h1 { font-size:clamp(2.1rem, 5.6vw, 3.6rem); line-height:1.08; letter-spacing:-.028em; margin:0 0 18px; max-width:17ch; text-wrap:balance }
+  h2 { font-size:clamp(1.45rem, 3vw, 1.95rem); line-height:1.2; letter-spacing:-.018em; margin:0 0 12px; text-wrap:balance }
+  p { margin:0 0 16px; max-width:62ch; text-wrap:pretty }
+  .lead { font-size:1.15rem; color:var(--muted) }
+  .hero { padding-block:56px 40px }
+  .button { display:inline-block; padding:13px 24px; border-radius:12px; background:#155dfc; color:#fff; font-weight:600; text-decoration:none }
+  .button:hover { background:#1447e6 }
+  .note { font-size:.94rem; color:var(--muted); margin-top:14px }
+  img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px }
+  section.wrap { padding-block:clamp(56px, 9vw, 96px) 0 }
+  section.wrap:last-of-type { padding-bottom:72px }
+  .split { display:grid; gap:36px; align-items:center }
+  @media (min-width:860px) { .split { grid-template-columns:5fr 7fr } .split.flip { grid-template-columns:7fr 5fr } .split.flip > :first-child { order:2 } }
+  .rings { list-style:none; padding:0; margin:22px 0 0; display:grid; gap:14px }
+  .rings li { display:flex; gap:14px; align-items:center }
+  .rings i { flex:none; width:30px; height:30px; border:4px solid var(--c); border-radius:50%; background:var(--panel) }
+  dl { margin:0; border-top:1px solid var(--line) }
+  dl div { display:grid; gap:4px 32px; padding:18px 0; border-bottom:1px solid var(--line) }
+  @media (min-width:700px) { dl div { grid-template-columns:230px 1fr } }
+  dt { font-weight:650 } dd { margin:0; color:var(--muted); max-width:62ch }
+  ol { padding-left:1.3em; max-width:62ch } li { margin-bottom:8px }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:.92rem }
+  footer { border-top:1px solid var(--line); padding-block:26px 44px; color:var(--muted); font-size:.94rem }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="brand"><img src="favicon.svg" alt="" width="30" height="30" style="width:30px;border:0;border-radius:0">Sumsy</span>
+  <a href="https://github.com/userlg/sumsy">Source on GitHub</a>
+</header>
+<main>
+  <div class="wrap hero">
+    <h1>Know how many cases you handled this month</h1>
+    <p class="lead">Sumsy is a free Windows app for logging the cases and summaries you work on each day. It counts them, charts them and turns each month into a report.</p>
+    <p style="margin-top:26px"><a class="button" href="https://github.com/userlg/sumsy/releases/latest">Download for Windows</a></p>
+    <p class="note">Windows 10 and 11, x64. Free and open source under MIT. The interface is in Spanish.</p>
+  </div>
+  <div class="wrap">
+    <picture>
+      <source srcset="assets/statistics-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="assets/statistics-light.webp" width="1600" height="1000" alt="Statistics page: activity heatmap of the last year with current and longest streak, and the share of summaries, cases and extras">
+    </picture>
+  </div>
+  <section class="wrap split">
+    <div>
+      <h2>The totals stay in sight</h2>
+      <p>Add an item by name and the counters move. Cases done on top of your normal load can be marked as extra, and they get a count of their own.</p>
+      <ul class="rings">
+        <li><i style="--c:var(--all)"></i>Everything you have logged</li>
+        <li><i style="--c:var(--month)"></i>This month</li>
+        <li><i style="--c:var(--extra)"></i>This month's extra cases</li>
+      </ul>
+    </div>
+    <img src="assets/cases-light.webp" width="1600" height="1000" loading="lazy" alt="Cases page in light mode with three counters, the add form, search, filter and the list of cases">
+  </section>
+  <section class="wrap split flip">
+    <div>
+      <h2>Your data stays on your computer</h2>
+      <p>There is no account and no server, and the app makes no network requests. It can only write the file you choose in the save dialog.</p>
+      <p>Keep a full JSON backup whenever you like, and import it again later: items are merged, not duplicated.</p>
+    </div>
+    <img src="assets/summaries-dark.webp" width="1600" height="1000" loading="lazy" alt="Summaries page in dark mode with the all-time and monthly counters and the list of summaries">
+  </section>
+  <section class="wrap">
+    <h2>What else it does</h2>
+    <dl>
+      <div><dt>Monthly report</dt><dd>Export the current month or any past one as JSON or as a TXT report, with extra cases in their own section.</dd></div>
+      <div><dt>Activity and charts</dt><dd>A heatmap of the last year with streaks, and bar charts for the last 7, 30 or 90 days or 12 months.</dd></div>
+      <div><dt>Search, filter, reorder</dt><dd>Lists are ordered by date. An item added with an earlier date moves into place.</dd></div>
+      <div><dt>Keyboard and screen readers</dt><dd>Dialogs close with Escape and return focus to where it was. Animations respect the reduced motion setting.</dd></div>
+    </dl>
+  </section>
+  <section class="wrap">
+    <h2>Install it</h2>
+    <ol>
+      <li>Open the <a href="https://github.com/userlg/sumsy/releases/latest">latest release</a> and download the file ending in <code>x64-setup.exe</code>, or the <code>.msi</code> package.</li>
+      <li>Run it. The installers are not code-signed, so Windows SmartScreen may warn you the first time.</li>
+    </ol>
+    <p style="margin-top:28px">To build it yourself you need Node.js 20.19+ or 22.12+, Yarn and Rust:</p>
+    <pre><code>git clone https://github.com/userlg/sumsy
+cd sumsy
+yarn install
+yarn tauri build</code></pre>
+  </section>
+</main>
+<footer><div class="wrap">Built with Tauri, Vue and TypeScript. <a href="https://github.com/userlg/sumsy/issues">Report a problem</a></div></footer>
+</body>
+</html>
